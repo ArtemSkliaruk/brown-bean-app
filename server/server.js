@@ -5,7 +5,11 @@ import { fileURLToPath } from 'url';
 import db from './db.js';
 import { validateDrink, validateBooking } from './validate.js';
 import { createRateLimiter, createAdminAuth } from './security.js';
-process.loadEnvFile();
+try {
+  process.loadEnvFile();
+} catch {
+
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
