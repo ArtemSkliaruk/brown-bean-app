@@ -1,0 +1,967 @@
+/* ===== Загальні налаштування ===== */
+:root {
+  --brown-dark: #4a2c1d;
+  --brown: #6b4330;
+  --gold: #c9a063;
+  --gold-dark: #b08748;
+  --cream: #faf6ef;
+  --text: #2b1a12;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: linear-gradient(180deg, #fffdf9 0%, #efe6d8 100%);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--gold-dark);
+  font-size: 1.8rem;
+  margin: 0 0 20px;
+}
+
+a {
+  color: var(--gold-dark);
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--brown-dark);
+}
+
+section {
+  padding: 40px 0;
+  scroll-margin-top: 90px;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ===== Кнопка ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  background-color: var(--gold);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  animation: fade-in 0.6s ease-out;
+}
+
+.btn:hover {
+  background-color: var(--gold-dark);
+  border-color: var(--gold-dark);
+  color: #fff;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus {
+  outline: 3px solid #e8d2a8;
+}
+
+/* ===== Шапка з меню (flex + sticky) ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 12px 0;
+  background-color: rgba(250, 246, 239, 0.95);
+  box-shadow: 0 2px 8px rgba(74, 44, 29, 0.1);
+}
+
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav a {
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav a:hover {
+  color: var(--brown-dark);
+  text-decoration: underline;
+}
+
+/* ===== Головний екран ===== */
+/* ===== Про нас ===== */
+/* ===== Інформаційний розділ і списки ===== */
+.info h3 {
+  color: var(--brown);
+}
+
+.info__intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.info__photo {
+  width: 100%;
+  max-height: 420px;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: 0 10px 24px rgba(74, 44, 29, 0.25);
+}
+
+.info__title,
+.info__lead {
+  text-align: center;
+}
+
+.info__lead {
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.feature {
+  padding: 24px;
+  border-radius: 24px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(74, 44, 29, 0.08);
+  transition: transform 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+}
+
+.feature__num {
+  display: block;
+  color: var(--gold);
+  font-size: 2.2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.feature h4 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+  color: var(--brown-dark);
+}
+
+.feature p {
+  margin: 0;
+}
+
+.info__tip {
+  margin: 32px 0;
+  padding: 20px 28px;
+  border-radius: 40px;
+  background-color: var(--brown-dark);
+  color: #f3e6d3;
+  text-align: center;
+}
+
+.info__tip mark {
+  background-color: var(--gold);
+  color: var(--brown-dark);
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.lists > div {
+  padding: 24px 28px;
+  border-radius: 28px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(74, 44, 29, 0.08);
+}
+
+.lists ul,
+.lists ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lists li {
+  position: relative;
+  padding: 8px 0 8px 36px;
+  border-bottom: 1px solid #efe4d2;
+}
+
+.lists li:last-child {
+  border-bottom: none;
+}
+
+.lists ul li::before,
+.lists ol li::before {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 24px;
+  text-align: center;
+}
+
+.lists ul li::before {
+  content: "\2713";
+  background-color: var(--gold);
+}
+
+.lists ol {
+  counter-reset: step;
+}
+
+.lists ol li::before {
+  counter-increment: step;
+  content: counter(step);
+  background-color: var(--brown-dark);
+}
+
+/* ===== Картки меню (grid) ===== */
+.cards {
+  padding-top: 50px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.card {
+  position: relative;
+  padding: 20px 20px 44px;
+  border-radius: 32px;
+  background-color: #a39286;
+  color: #1c120d;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(74, 44, 29, 0.3);
+}
+
+.card img {
+  height: 220px;
+  width: auto;
+  margin: -50px auto 8px;
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+
+.card__price {
+  font-size: 1rem;
+}
+
+/* Кнопка «+» позиціонується абсолютно відносно картки */
+.card__add {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  border: 6px solid var(--cream);
+  border-radius: 50%;
+  background-color: var(--gold);
+  color: var(--brown-dark);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.card__add:hover {
+  background-color: var(--gold-dark);
+}
+
+.card__add:active {
+  transform: translateX(-50%) scale(0.92);
+}
+
+.card__add:focus {
+  outline: 3px solid #e8d2a8;
+}
+
+/* ===== Таблиця ===== */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+caption {
+  padding: 8px;
+  font-style: italic;
+  color: var(--brown);
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #e0d3c0;
+  text-align: left;
+}
+
+th {
+  background-color: var(--brown-dark);
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8f2e8;
+}
+
+tbody tr:hover {
+  background-color: #efe0c4;
+}
+
+/* ===== Галерея ===== */
+/* ===== Відгуки ===== */
+/* ===== Форма бронювання ===== */
+/* Спільний фон для бронювання та FAQ */
+.silk {
+  background: url("/img/bg-silk.png") center / cover;
+}
+
+.booking__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.form {
+  padding: 24px;
+  border: 3px solid var(--brown-dark);
+  border-radius: 28px;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.form h3 {
+  margin: 0 0 8px;
+  color: var(--gold-dark);
+}
+
+.form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.form input[type="text"],
+.form input[type="tel"],
+.form input[type="date"],
+.form input[type="number"],
+.form input[type="file"],
+.form textarea,
+.form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c8b9a3;
+  border-radius: 6px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: none;
+  border-color: var(--brown-dark);
+  box-shadow: 0 0 0 3px #e8d2a8;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+/* Адмін-панель */
+.admin {
+  background-color: #f3eadb;
+}
+
+.form--admin {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 20px;
+}
+
+.form--admin .btn {
+  margin-top: 16px;
+}
+
+.form__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+}
+
+.form .btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* ===== FAQ ===== */
+details {
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(74, 44, 29, 0.08);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--brown-dark);
+}
+
+summary:hover {
+  color: var(--gold-dark);
+}
+
+details[open] p {
+  animation: fade-in 0.4s ease-out;
+}
+
+/* ===== Контакти ===== */
+/* ===== Підвал ===== */
+.footer {
+  padding: 20px;
+  background-color: var(--brown-dark);
+  color: #f3e6d3;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ===== Анімація ===== */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Головний екран ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 0 0;
+  background: url("/img/beans-scatter.png") no-repeat left top / 90% auto,
+              url("/img/bg-silk.png") center / cover;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2.6rem;
+  color: var(--brown-dark);
+}
+
+.hero__img {
+  width: 100%;
+}
+
+/* ===== Про нас ===== */
+.about {
+  padding: 0 0 40px;
+  background: url("/img/smoke.png") no-repeat center / cover, var(--brown-dark);
+  color: #f3e6d3;
+}
+
+.about h2 {
+  color: var(--gold);
+}
+
+.about__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__figure {
+  order: -1;
+  margin: 0;
+}
+
+.about__figure img {
+  width: 100%;
+}
+
+.about__figure figcaption {
+  font-style: italic;
+  color: var(--gold);
+  text-align: center;
+}
+
+.about__more {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.about__more:hover {
+  color: #fff;
+}
+
+/* ===== Галерея ===== */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.gallery figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery figure:hover img {
+  transform: scale(1.06);
+}
+
+.gallery figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 16px 14px;
+  background: linear-gradient(transparent, rgba(40, 22, 12, 0.85));
+  color: #fff;
+  font-style: italic;
+}
+
+/* ===== Відгуки ===== */
+.reviews {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--brown-dark);
+}
+
+.reviews::before,
+.reviews::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.reviews::before {
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  background-image: url("/img/beans-left.png");
+  background-position: left center;
+}
+
+.reviews::after {
+  right: 0;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  background-image: url("/img/beans-right.png");
+  background-position: right center;
+}
+
+.reviews .container {
+  position: relative;
+  z-index: 1;
+}
+
+.reviews h2 {
+  text-align: center;
+  color: var(--gold);
+}
+
+.review {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: 12px 12px 12px 28px;
+  border-radius: 50px;
+  background-color: #fbf6ee;
+  animation: fade-in 0.6s ease-out;
+}
+
+.review img {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* кільце кольору фону створює «виїмку» в плашці */
+  box-shadow: 0 0 0 8px var(--brown-dark);
+  margin: -2px -6px -2px 0;
+}
+
+.review blockquote {
+  margin: 0;
+}
+
+.review p {
+  margin: 0;
+}
+
+.review footer {
+  font-weight: bold;
+}
+
+/* ===== Контакти ===== */
+.contacts {
+  background-color: var(--brown-dark);
+  color: #f3e6d3;
+}
+
+.contacts h2 {
+  text-align: center;
+  color: var(--gold);
+}
+
+.contacts__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.contacts__card {
+  padding: 24px;
+  border: 1px solid rgba(201, 160, 99, 0.5);
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.contacts__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.contacts__card h3 {
+  margin: 0 0 16px;
+  color: var(--gold);
+}
+
+address {
+  font-style: normal;
+}
+
+address p {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 14px;
+}
+
+address span {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.contacts a {
+  color: #f3e6d3;
+}
+
+.contacts a:hover {
+  color: var(--gold);
+}
+
+.contacts__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts__links a {
+  display: block;
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.contacts__links a::after {
+  content: " \2197";
+}
+
+.contacts__links a:hover {
+  background-color: var(--gold);
+  color: var(--brown-dark);
+}
+
+/* ===== Медіазапити (mobile-first) ===== */
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+
+  .header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .hero h1 {
+    font-size: 3.6rem;
+  }
+
+  .info__intro {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lists,
+  .booking__inner,
+  .contacts__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form--admin {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form__field--wide,
+  .form--admin .btn {
+    grid-column: 1 / -1;
+  }
+
+  .reviews::before,
+  .reviews::after {
+    width: 200px;
+  }
+
+  .review {
+    max-width: 70%;
+  }
+
+  .review:nth-of-type(even) {
+    flex-direction: row;
+    margin-left: auto;
+    padding: 12px 28px 12px 12px;
+    text-align: right;
+  }
+
+  .review:nth-of-type(even) img {
+    margin: -2px 0 -2px -6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 4.5rem;
+  }
+
+  .review {
+    max-width: 55%;
+  }
+
+  /* Композиція «стаканчик»: зображення прилягає до нижнього краю
+     головного екрана, а потік кави продовжується в розділі «Про нас» */
+  .hero__inner {
+    min-height: min(33vw, 555px);
+    text-align: left;
+  }
+
+  .hero__text {
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+  }
+
+  /* Позиціонується відносно всього екрана (.hero), а не контейнера:
+     правий край зображення виходить за межі вікна й не видно обрізання */
+  .hero__img {
+    position: absolute;
+    right: -20px;
+    bottom: 0;
+    width: 68vw;
+    max-width: 1150px;
+  }
+
+  .about {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .about__inner {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    min-height: min(40.6vw, 686px);
+  }
+
+  .about__col {
+    position: relative;
+    z-index: 1;
+    padding-top: 40px;
+  }
+
+  .about__col--left {
+    grid-column: 1;
+    left: -60px;
+  }
+
+  .about__col--right {
+    grid-column: 3;
+    align-self: end;
+    padding-bottom: 30px;
+    text-align: right;
+    left: 60px;
+  }
+
+  /* Той самий розмір і зсув, що й у .hero__img, щоб потік кави не «ламався» на стику */
+  .about__figure {
+    position: absolute;
+    top: 0;
+    right: -20px;
+    width: 68vw;
+    max-width: 1150px;
+  }
+
+  .about__figure figcaption {
+    display: none;
+  }
+}
+.error {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  color: #b3261e;
+  font-weight: bold;
+}
+
+.success {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  color: #2e7d32;
+  font-weight: bold;
+}

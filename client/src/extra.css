@@ -1,0 +1,56 @@
+/* Стилі для нових елементів: вхід адміністратора, список заявок, малі кнопки.
+   Використовує змінні та класи з style.css */
+
+.btn--small {
+  padding: 6px 18px;
+  font-size: 0.85rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-lock {
+  max-width: 440px;
+}
+
+.admin-lock input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c8b9a3;
+  border-radius: 6px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.admin-lock input[type="password"]:focus {
+  outline: none;
+  border-color: var(--brown-dark);
+  box-shadow: 0 0 0 3px #e8d2a8;
+}
+
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-bar p,
+.admin-bar h3 {
+  margin: 0;
+}
+
+.bookings {
+  margin-top: 40px;
+}
+
+.error {
+  margin-top: 12px;
+  color: #b3261e;
+  font-weight: bold;
+}
